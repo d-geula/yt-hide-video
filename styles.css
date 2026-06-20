@@ -1,0 +1,144 @@
+.ytq-hide-card {
+  position: relative;
+}
+
+.ytq-hide-anchor {
+  align-items: center;
+  display: flex;
+  overflow: visible;
+}
+
+.ytq-hide-menu-row {
+  gap: 2px;
+}
+
+yt-lockup-metadata-view-model.ytq-hide-menu-row {
+  align-items: start;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 32px 32px;
+}
+
+.ytq-hide-button {
+  align-items: center;
+  background: rgba(15, 15, 15, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  opacity: 0.58;
+  padding: 0;
+  flex: 0 0 auto;
+  margin-right: 0;
+  position: relative;
+  right: auto;
+  top: auto;
+  transform: translateY(0);
+  transition: opacity 120ms ease, transform 120ms ease, background 120ms ease;
+  width: 28px;
+  z-index: 2147483647;
+}
+
+.ytq-hide-menu-row > .ytq-hide-button {
+  order: -1;
+}
+
+yt-lockup-metadata-view-model.ytq-hide-menu-row > .ytq-hide-button {
+  align-self: start;
+  grid-column: 3;
+  grid-row: 1;
+  margin-top: -2px;
+}
+
+yt-lockup-metadata-view-model.ytq-hide-menu-row > .ytq-hide-menu-button-anchor {
+  align-self: start;
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.ytq-hide-suppress-youtube-menus ytd-popup-container,
+.ytq-hide-suppress-youtube-menus tp-yt-iron-dropdown {
+  opacity: 0 !important;
+}
+
+.ytq-hide-paid-promotion ytd-video-preview ytm-paid-content-overlay-renderer.ytmPaidContentOverlayHost,
+.ytq-hide-paid-promotion ytd-video-preview .ytmPaidContentOverlayLink {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.ytq-hide-card:hover .ytq-hide-button,
+.ytq-hide-anchor:hover .ytq-hide-button,
+.ytq-hide-button:focus-visible,
+.ytq-hide-button[data-state="busy"],
+.ytq-hide-button[data-state="error"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+ytd-thumbnail.ytq-hide-anchor .ytq-hide-button,
+#thumbnail.ytq-hide-anchor .ytq-hide-button {
+  margin-right: 0;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.ytq-hide-button:hover,
+.ytq-hide-button:focus-visible {
+  background: #272727;
+}
+
+.ytq-hide-button svg {
+  fill: none;
+  height: 19px;
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 19px;
+}
+
+.ytq-hide-button[data-state="busy"] {
+  cursor: wait;
+}
+
+.ytq-hide-button[data-state="busy"] svg {
+  animation: ytq-hide-spin 800ms linear infinite;
+}
+
+.ytq-hide-button[data-state="done"] {
+  background: #065f46;
+  opacity: 1;
+}
+
+.ytq-hide-button[data-state="error"] {
+  background: #7f1d1d;
+}
+
+.ytq-hide-button[data-state="error"]::after {
+  background: #7f1d1d;
+  border-radius: 3px;
+  content: "Hide failed";
+  font: 12px/1.2 Roboto, Arial, sans-serif;
+  padding: 5px 7px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  white-space: nowrap;
+}
+
+.ytq-hide-card-hidden {
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+@keyframes ytq-hide-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

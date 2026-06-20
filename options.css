@@ -1,0 +1,62 @@
+:root {
+  color-scheme: dark light;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: #f1f1f1;
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 520px;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.setting {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+}
+
+input {
+  accent-color: #3ea6ff;
+  height: 18px;
+  margin-top: 2px;
+  width: 18px;
+}
+
+strong,
+small {
+  display: block;
+}
+
+strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+small,
+#status {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+small {
+  margin-top: 4px;
+}
+
+#status {
+  min-height: 18px;
+  margin: 16px 0 0 30px;
+}
