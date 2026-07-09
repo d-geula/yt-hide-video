@@ -8,10 +8,8 @@
   const DEBUG = false;
   const PROCESSED_ATTR = "data-ytq-hide-ready";
   const BUSY_ATTR = "data-ytq-hide-busy";
-  const STORAGE_KEY = "serverConfirmedHiddenVideoIds";
   const HIDE_PAID_PROMOTION_KEY = "hidePaidPromotionOverlay";
   const HIDE_PAID_PROMOTION_CLASS = "ytq-hide-paid-promotion";
-  const hiddenVideoIds = new Set();
   let scanScheduled = false;
   const CARD_SELECTORS = [
     "ytd-rich-item-renderer",
@@ -41,13 +39,6 @@
     console.log(`[yt-quick-hide] ${message}`, detail);
   }
 
-  async function loadHiddenVideoIds() {
-    if (!globalThis.chrome?.storage?.local) return;
-    const values = await globalThis.chrome.storage.local.get({ [STORAGE_KEY]: [] });
-    hiddenVideoIds.clear();
-    for (const id of values[STORAGE_KEY]) hiddenVideoIds.add(id);
-  }
-
   async function loadSettings() {
     if (!globalThis.chrome?.storage?.local) {
       applyHidePaidPromotionSetting(true);
@@ -69,12 +60,6 @@
       if (areaName !== "local" || !changes[HIDE_PAID_PROMOTION_KEY]) return;
       applyHidePaidPromotionSetting(changes[HIDE_PAID_PROMOTION_KEY].newValue !== false);
     });
-  }
-
-  async function saveHiddenVideoId(videoId) {
-    if (!videoId || !globalThis.chrome?.storage?.local) return;
-    hiddenVideoIds.add(videoId);
-    await globalThis.chrome.storage.local.set({ [STORAGE_KEY]: Array.from(hiddenVideoIds).slice(-5000) });
   }
 
   function isSubscriptionsPage() {
@@ -354,11 +339,6 @@
     document.body?.click();
   }
 
-  function removeCard(card) {
-    card.classList.add("ytq-hide-card-hidden");
-    setTimeout(() => card.remove(), 180);
-  }
-
   async function attemptNativeYouTubeHide(card) {
     const menuButton = findMenuButton(card);
     if (!menuButton) {
@@ -436,12 +416,8 @@
       return;
     }
 
-    saveHiddenVideoId(videoId).catch((error) => {
-      console.warn("[yt-subscription-quick-hide]", error);
-    });
-    debugLog("confirmed hide removed locally", { videoId });
+    debugLog("native hide confirmed", { videoId });
     button.dataset.state = "done";
-    removeCard(card);
   }
 
   function createButton(card) {
@@ -500,12 +476,6 @@
     if (!isSubscriptionsPage() || card.hasAttribute(PROCESSED_ATTR)) return;
     if (!card.querySelector("a[href*='/watch']")) return;
 
-    const videoId = getVideoId(card);
-    if (videoId && hiddenVideoIds.has(videoId)) {
-      card.remove();
-      return;
-    }
-
     card.setAttribute(PROCESSED_ATTR, "true");
     card.classList.add("ytq-hide-card");
     const anchor = findButtonAnchor(card);
@@ -538,8 +508,7 @@
       cards: cards.length,
       preparedCards: document.querySelectorAll(`[${PROCESSED_ATTR}]`).length,
       quickHideButtons: document.querySelectorAll(`.${BUTTON_CLASS}`).length,
-      cardsWithMenuButton: cards.filter(findMenuButton).length,
-      hiddenVideoIds: hiddenVideoIds.size
+      cardsWithMenuButton: cards.filter(findMenuButton).length
     };
   }
 
@@ -553,7 +522,7 @@
   }
 
   async function start() {
-    await Promise.all([loadHiddenVideoIds(), loadSettings()]);
+    await loadSettings();
     globalThis.ytQuickHideDiagnostics = getDiagnostics;
     const observer = new MutationObserver(scheduleScan);
     observer.observe(document.documentElement, { childList: true, subtree: true });

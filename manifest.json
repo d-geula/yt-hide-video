@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Subscription Quick Hide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds a one-click hide button to videos in the YouTube subscriptions feed.",
   "permissions": ["storage"],
   "options_page": "options.html",

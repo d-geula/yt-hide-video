@@ -10,7 +10,7 @@ A tiny Chrome extension that adds a one-click hide button to video cards on `you
 4. Select the extension folder you downloaded or cloned.
 5. Refresh your YouTube subscriptions page.
 
-Click the crossed-eye button to the left of the three-dot menu on any video in the sub feed. The extension opens said menu and clicks **Hide**, so it should behave like the built-in YouTube action.
+Click the crossed-eye button to the left of the three-dot menu on any video in the sub feed. The extension opens the menu and clicks **Hide**; YouTube then owns the result, including its native **Video hidden from feed** card and **Undo** control.
 
 ## Options
 

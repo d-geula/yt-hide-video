@@ -131,12 +131,6 @@ ytd-thumbnail.ytq-hide-anchor .ytq-hide-button,
   white-space: nowrap;
 }
 
-.ytq-hide-card-hidden {
-  opacity: 0;
-  transform: scale(0.98);
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
 @keyframes ytq-hide-spin {
   to {
     transform: rotate(360deg);
